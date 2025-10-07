@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Resume</title>
+  <meta name="description" content="Resume of Your Name: education, work experience, skills." />
+  <style>
+    /* ---------- Root & Base ---------- */
+    :root {
+      --bg: #f7f7f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f13;
+        --card: #11161b;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #1f2937;
+        --shadow: 0 6px 18px rgba(0,0,0,0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans";
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 1rem; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      background: linear-gradient(180deg, rgba(37,99,235,0.1), transparent);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0; z-index: 10;
+      backdrop-filter: blur(6px);
+    }
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem; align-items: center;
+      padding: 1.25rem 0;
+    }
+    .identity h1 { margin: 0 0 0.25rem; font-size: clamp(1.6rem, 2.5vw, 2rem); }
+    .tagline { margin: 0.15rem 0 0.5rem; color: var(--muted); }
+    .contact {
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; padding: 0; list-style: none; margin: 0;
+    }
+    .contact a {
+      color: var(--accent); text-decoration: none; border-bottom: 1px dashed transparent;
+    }
+    .contact a:hover { border-color: var(--accent); }
+    .site-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .site-nav a {
+      padding: 0.5rem 0.75rem; border: 1px solid var(--border);
+      border-radius: 999px; text-decoration: none;
+      color: var(--text); background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .site-nav a:hover { border-color: var(--accent); color: var(--accent); }
+
+    main { padding: 1.5rem 0 3rem; }
+
+    /* ---------- Cards & Items ---------- */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      box-shadow: var(--shadow); border-radius: 16px;
+      padding: 1.25rem; margin: 1rem 0;
+    }
+    .card h2 { margin: 0.25rem 0 0.75rem; font-size: 1.4rem; }
+    .item { padding: 0.5rem 0 0.75rem; }
+    .item + .item { border-top: 1px dashed var(--border); }
+    .item-header {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    }
+    .item-header h3 { margin: 0.15rem 0; font-size: 1.05rem; }
+    .meta, .submeta { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
+
+    /* ---------- Lists ---------- */
+    .highlights, .bullets { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+    .highlights li, .bullets li { margin: 0.25rem 0; }
+
+    /* ---------- Skills ---------- */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 1rem;
+    }
+    @media (max-width: 780px) {
+      .header-inner { grid-template-columns: 1fr; }
+      .skill-grid { grid-template-columns: 1fr; }
+    }
+    .tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0.5rem 0 0; list-style: none;
+    }
+    .tags li {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      padding: 1rem 0;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media print {
+      .site-nav { display: none; }
+      .card { box-shadow: none; border-color: #bbb; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="identity">
+        <h1>Your Name</h1>
+        <p class="tagline">Aspiring Data Analyst • Seattle, WA</p>
+        <ul class="contact">
+          <li><a href="mailto:you@example.com">you@example.com</a></li>
+          <li><a href="tel:+12065550123">+1 (206) 555-0123</a></li>
+          <li><a href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/your-handle" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="card">
+      <h2>About</h2>
+      <p>
+        Detail-oriented student with hands-on projects in data cleaning, visualization, and basic
+        machine learning. Passionate about using data to inform decisions and improve community programs.
+      </p>
+      <ul class="highlights">
+        <li>Strong communicator and quick learner</li>
+        <li>Comfortable with spreadsheets, dashboards, and basic SQL</li>
+        <li>Enjoy mentoring youth and organizing community events</li>
+      </ul>
+    </section>
+
+    <section id="education" class="card">
+      <h2>Education</h2>
+      <article class="item">
+        <div class="item-header">
+          <h3>University of Washington — B.A. Geography: Data Science</h3>
+          <span class="meta">Seattle, WA • 2023–Present</span>
+        </div>
+        <p class="submeta">Relevant Coursework: INFO 201, STAT 311, GEOG 495, GEOG 445</p>
+      </article>
+      <article class="item">
+        <div class="item-header">
+          <h3>Associate of Science — Running Start</h3>
+          <span class="meta">Seattle, WA • 2021–2023</span>
+        </div>
+        <p class="submeta">Honors: Dean’s List; GPA: 3.9</p>
+      </article>
+    </section>
+
+    <section id="experience" class="card">
+      <h2>Work Experience</h2>
+      <article class="item">
+        <div class="item-header">
+          <h3>Grant & Program Assistant — Community Organization</h3>
+          <span class="meta">Seattle, WA • Jan 2024–Present</span>
+        </div>
+        <ul class="bullets">
+          <li>Coordinated youth workshops and tracked attendance and outcomes.</li>
+          <li>Compiled reports and maintained spreadsheets to meet grant requirements.</li>
+          <li>Collaborated with staff to improve outreach strategy and event logistics.</li>
+        </ul>
+      </article>
+      <article class="item">
+        <div class="item-header">
+          <h3>Digital Navigator — MMRTI</h3>
+          <span class="meta">Seattle, WA • 2023</span>
+        </div>
+        <ul class="bullets">
+          <li>Helped residents access affordable internet and basic device setup.</li>
+          <li>Provided one-on-one support for email, online forms, and security basics.</li>
+          <li>Documented sessions and common issues to streamline future support.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="skills" class="card">
+      <h2>Skills</h2>
+      <div class="skill-grid">
+        <div>
+          <h3>Technical</h3>
+          <ul class="tags">
+            <li>R / Python</li><li>SQL</li><li>Data Cleaning</li><li>Excel / Sheets</li><li>Quarto</li><li>GIS</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <ul class="tags">
+            <li>GitHub</li><li>Jupyter</li><li>VS Code</li><li>Tableau</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Soft Skills</h3>
+          <ul class="tags">
+            <li>Communication</li><li>Teamwork</li><li>Problem Solving</li><li>Mentorship</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Your Name · <a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
